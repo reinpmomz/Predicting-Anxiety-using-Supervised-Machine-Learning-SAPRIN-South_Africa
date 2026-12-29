@@ -110,23 +110,23 @@ docker ps -a
 
 **Health Check - Check whether the API is running**
 ```bash
-http://localhost:8000/ping
+http://localhost:8001/ping
 ```
 **Model metadata - View model information**
 ```bash
-http://localhost:8000/metadata
+http://localhost:8001/metadata
 ```
 **Input data prototype - Expected prediction inputs**
 ```bash
-http://localhost:8000/ping
+http://localhost:8001/ping
 ```
 **Swagger UI API documentation - Interactive interface for exploring the API**
 ```bash
-http://localhost:8000/__docs__/
+http://localhost:8001/__docs__/
 ```
 **OpenAPI specification for your Vetiver API in JSON format**
 ```bash
-http://localhost:8000/openapi.json
+http://localhost:8001/openapi.json
 ```
 
 Check logs
