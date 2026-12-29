@@ -8,6 +8,7 @@
 *.rds
 !Output/*.rds
 !model_board/*.rds
+!model_board/**/*.rds
 
 # sav files
 *.sav
