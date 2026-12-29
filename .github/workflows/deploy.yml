@@ -1,0 +1,86 @@
+name: Build and Deploy Vetiver API
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "Output/best_model_caret.rds"
+permissions:
+  contents: write   #REQUIRED for pushing changes
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      # -------------------------
+      # Setup R and Install packages
+      # -------------------------
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+
+      - name: Install dependencies
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            vetiver
+            pins
+            plumber
+            dplyr
+
+      # -------------------------
+      # Build vetiver model + Docker assets
+      # -------------------------
+      - name: Build vetiver model and API
+        run: |
+          Rscript ./9.deployment/vetiver_best_model.R
+
+      # -------------------------
+      # Modify Dockerfile 
+      # -------------------------
+      #- name: Add model_board to Dockerfile
+      # run: |
+      #    if ! grep -q '^COPY model_board /opt/ml/model_board' Dockerfile; then
+      #      sed -i '/^COPY plumber.R/i COPY model_board /opt/ml/model_board' Dockerfile
+      #    fi
+      
+      # -------------------------
+      # Commit changes to Repo
+      # -------------------------
+      - name: Commit generated vetiver files
+        run: |
+          git config --local user.email "actions@github.com"
+          git config --local user.name "GitHub Actions"
+          git add plumber.R vetiver_renv.lock model_board/ Dockerfile
+          git commit -m 'Vetiver files updated' || echo "No changes to commit"
+          git push origin || echo "No changes to commit"
+        env:
+          REPO_KEY: ${{secrets.GITHUB_TOKEN}}
+          username: github-actions
+
+      # -------------------------
+      # Docker setup
+      # -------------------------
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to DockerHub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      # -------------------------
+      # Build + Push image
+      # -------------------------
+      - name: Build Docker image
+        run: |
+          docker build -t ${{ secrets.DOCKER_USERNAME }}/anxiety-saprin-southafrica-api:latest .
+
+      - name: Push Docker image
+        run: |
+          docker push ${{ secrets.DOCKER_USERNAME }}/anxiety-saprin-southafrica-api:latest
