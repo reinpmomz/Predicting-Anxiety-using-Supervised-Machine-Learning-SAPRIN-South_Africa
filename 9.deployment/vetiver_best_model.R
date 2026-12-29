@@ -42,7 +42,7 @@ vetiver::vetiver_prepare_docker(
   board,
   vetiver_model_name,
   path = ".",
-  docker_args = list(rspm = FALSE)
+  docker_args = list(rspm = TRUE)
 )
 
 
@@ -103,4 +103,3 @@ addDockerInstruction(
   instruction = "COPY model_board /opt/ml/model_board",
   insert_before = "COPY plumber.R"
 )
-

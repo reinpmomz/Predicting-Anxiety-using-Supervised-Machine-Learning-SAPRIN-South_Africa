@@ -1,0 +1,16 @@
+file: anxiety-saprin-southafrica.rds
+file_size: 2735722
+pin_hash: e3ff89a03d6fa0f0
+type: rds
+title: 'anxiety-saprin-southafrica: a pinned list'
+description: A stochastic gradient boosting classification model
+tags: ~
+urls: ~
+created: 20261229T172331Z
+api_version: 1
+user:
+  required_pkgs:
+  - caret
+  - gbm
+  - plyr
+  renv_lock: ~
