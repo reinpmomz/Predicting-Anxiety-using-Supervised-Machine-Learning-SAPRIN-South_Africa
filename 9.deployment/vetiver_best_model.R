@@ -42,7 +42,7 @@ vetiver::vetiver_prepare_docker(
   board,
   vetiver_model_name,
   path = ".",
-  docker_args = list(rspm = TRUE)
+  docker_args = list(rspm = FALSE)
 )
 
 
@@ -102,4 +102,10 @@ addDockerInstruction(
   dockerfile = "./Dockerfile",
   instruction = "COPY model_board /opt/ml/model_board",
   insert_before = "COPY plumber.R"
+)
+
+addDockerInstruction(
+  dockerfile = "./Dockerfile",
+  instruction = "RUN Rscript -e \"install.packages('gbm')\"",
+  insert_before = "COPY model_board"
 )
