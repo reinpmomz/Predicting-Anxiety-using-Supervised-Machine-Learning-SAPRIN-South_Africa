@@ -121,7 +121,7 @@ source("./5.model_training/mlp_train_caret.R")
 source("./5.model_training/gbm_train_caret.R")
 
 ### Extreme Gradient Boosting
-#source("./5.model_training/xgb_train_caret.R")
+source("./5.model_training/xgb_train_caret.R")
 
 
 ################################################################################
@@ -174,6 +174,7 @@ source("./7.variable_importance/varimp_rank_all_plots.R")
 
 ## SHAP (SHapley Additive exPlanations)
 source("./8.shap/shapfuns_caret.R")
+source("./8.shap/shap_best_caret.R")
 source("./8.shap/shap_best_caret_plots.R")
 
 ################################################################################
