@@ -9,7 +9,9 @@ caret_metrics_df <- sapply(ls(pattern = "_train_caret$"), function(x){
   x <- get(x)
   nn <- names(x)
   out_ <- sapply(nn, function(s) {
-    out <- bootEstimates_metrics_caret(df=test2, model=x[[s]], nreps=bootstrap_samples)
+    out <- bootEstimates_metrics_caret(df=test2, model=x[[s]], nreps=bootstrap_samples, threshold = classification_threshold
+                                       , positive_class = positive_class, outcome_vars = outcome_vars, seed = seed_metrics
+                                       )
     out$label <- modname
     out$analysis <- s
     return(out)

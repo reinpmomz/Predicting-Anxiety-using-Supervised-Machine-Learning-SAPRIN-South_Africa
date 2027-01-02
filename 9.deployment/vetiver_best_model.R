@@ -24,7 +24,8 @@ v <- vetiver::vetiver_model(model = best_model
 
 # 3. Test REST API 
 #plumber::pr() %>%
-#  vetiver::vetiver_api(v, type = c("raw")) %>%
+#  vetiver::vetiver_api(v, path = "/predict_prob", type = c("prob")) %>%
+#  vetiver::vetiver_api(v, path = "/predict", type = c("raw")) %>%
 #  plumber::pr_run(port = 8080)
 
 # 4. Version model locally for deployment
@@ -109,3 +110,4 @@ addDockerInstruction(
   instruction = "RUN Rscript -e \"install.packages('gbm')\"",
   insert_before = "COPY model_board"
 )
+

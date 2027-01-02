@@ -132,12 +132,28 @@ source("./6.model_performance/train_times_caret.R")
 source("./6.model_performance/best_train_params_caret.R")
 
 ## Predictive performance
+### Post processing - various Thresholds Using predictions on a separate test set
+
+threshold_postprocessing <- FALSE #TRUE to optimize threshold calibration
+
+if (threshold_postprocessing) {
+  
+  source("./6.model_performance/test_thresholds_performance_caret.R")
+  
+} else {
+  
+  classification_threshold <- 0.5
+  
+}
+
+
 ### Test data - Prediction uncertainities
 source("./6.model_performance/bootfuns_caret.R")
 
 bootstrap_samples <- 100 #set default is 50
 source("./6.model_performance/resamples_test_data_metrics_caret.R")
 source("./6.model_performance/resamples_test_data_roc_caret.R")
+source("./6.model_performance/resamples_test_data_pr_caret.R")
 
 ### Friedman and Post-hoc pairwise tests to compare sampling techniques
 source("./6.model_performance/comparison_model_metrics_caret.R")
@@ -145,8 +161,11 @@ source("./6.model_performance/comparison_model_metrics_caret.R")
 ### Accuracy, Sensitivity(Recall/True positive rate), AUC, F1, Precision(PPV)
 source("./6.model_performance/metrics_caret_plots.R")
 
-### ROC plot
+### ROC AUC plot
 source("./6.model_performance/roc_caret_plots.R")
+
+### PR AUC plot
+source("./6.model_performance/pr_caret_plots.R")
 
 ### Save model metrics
 source("./6.model_performance/save_model_metrics_caret.R")
@@ -211,13 +230,14 @@ save(list = ls(all.names = TRUE)[ls(all.names = TRUE) %in% c("logistic_train_car
                                                              "mda_train_caret", "mda_train_caret_times",
                                                              "mlp_train_caret", "mlp_train_caret_times",
                                                              "caret_metrics_df", "caret_metrics_all_df",
-                                                             "caret_roc_df", "caret_roc_all_df", "test2",
+                                                             "caret_roc_df", "caret_roc_all_df",
+                                                             "caret_pr_df", "caret_pr_all_df", "test2",
                                                              "caret_varimp_df", "caret_varimp_all_df",
                                                              "best_model_caret_df", "outcome_vars",
                                                              "positive_class", "friedman_test_metrics_df", 
                                                              "friedman_test_all_df", "pairwilcox_test_metrics_df",
                                                              "pairwilcox_test_metrics_all_df", "study_id_vars",
-                                                             "final_attribute"
+                                                             "final_attribute", "classification_threshold"
                                                               )],
      file = "saprin_train_models.RData",
      envir = .GlobalEnv #parent.frame()
