@@ -50,9 +50,9 @@ vetiver::vetiver_prepare_docker(
 #6. Generated docker file does not copy boards folder which is needed for the API
 #function to modify the Dockerfile
 addDockerInstruction <- function(
-    dockerfile = "Dockerfile",
-    instruction = "COPY model_board /opt/ml/model_board",
-    insert_before = "COPY plumber.R"
+    dockerfile = character(0),
+    instruction = character(0),
+    insert_before = character(0)
 ) {
   
   # Check that Dockerfile exists

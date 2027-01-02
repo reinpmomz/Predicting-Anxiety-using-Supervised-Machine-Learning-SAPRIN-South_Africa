@@ -3,14 +3,12 @@ library(tidyr)
 
 working_directory
 
-caret_top_n <- 5
 caret_total_n <- as.numeric(ncol(test2[, !names(test2) %in% outcome_vars]))
 
 # Mostly frequently identified variables
 
 ## Caret variable importance df
 caret_varfreq_df <- caret_varimp_all_df %>%
-  dplyr::filter(!variable %in% c("pid")) %>%
   dplyr::left_join(final_attribute %>%
               dplyr::select(variable, label) %>%
               dplyr::rename(terms = label),

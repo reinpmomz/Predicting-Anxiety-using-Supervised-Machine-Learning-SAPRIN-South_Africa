@@ -184,6 +184,7 @@ source("./7.variable_importance/varimp_caret.R")
 source("./7.variable_importance/varimp_best_caret_plots.R")
 
 ### Rank variable importance
+caret_top_n <- 5 #number of tiles + 1 in x-axis rank plots
 source("./7.variable_importance/varimp_rank_caret.R")
 source("./7.variable_importance/varimp_rank_caret_plots.R")
 
