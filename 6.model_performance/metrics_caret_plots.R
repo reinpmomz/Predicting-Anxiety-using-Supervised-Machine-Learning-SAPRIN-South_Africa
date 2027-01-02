@@ -5,7 +5,7 @@ library(ggplot2)
 library(scales)
 
 working_directory
-ggtheme_rank_plot()
+ggtheme_rank_plot() 
 
 metrics_caret_plots <- ggplot(caret_metrics_all_df %>% 
          dplyr::mutate(analysis_acronym = forcats::as_factor(analysis_acronym)) %>%
@@ -17,11 +17,14 @@ metrics_caret_plots <- ggplot(caret_metrics_all_df %>%
                   fatten = 0.5
                   ) +
   tidytext::scale_x_reordered() +
-  facet_wrap(vars(analysis_acronym,scores), ncol = 5, scales="free_x" # "free_x", "free_y", "free
+  facet_wrap(vars(analysis_acronym,scores), ncol = length(unique(caret_metrics_all_df$scores))
+             , scales="free_x" # "free_x", "free_y", "free
              ,labeller = labeller(.default = label_value, .multi_line = FALSE)
              ) + 
-  scale_y_continuous(#limits = c(0,1), n.breaks = 6,
-    labels = scales::label_number(accuracy = 0.001)) + 
+  scale_y_continuous(limits = c(0,1)#, n.breaks = 6
+                     , expand = expansion(mult = c(0.03,0.03))
+                     , labels = scales::label_number(accuracy = 0.001)
+                     ) + 
   labs(y = "Estimate", x = "Model") + 
   theme(legend.position="none",
         axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1)

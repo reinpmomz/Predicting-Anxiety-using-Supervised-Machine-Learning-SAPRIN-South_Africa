@@ -20,9 +20,19 @@ caret_metrics_df <- sapply(ls(pattern = "_train_caret$"), function(x){
 }, simplify=FALSE)
 
 
-caret_metrics_all_df <- do.call("rbind", caret_metrics_df) %>%
-  dplyr::left_join(data_names_train_df, by = c("analysis")) %>%
-  dplyr::left_join(model_names_df, by = c("label")) %>%
-  dplyr::filter(scores %in% performance_evaluation$metric[performance_evaluation$choose == "yes"]) %>%
-  dplyr::mutate(scores = forcats::as_factor(scores))
+if (threshold_postprocessing) {
+  caret_metrics_all_df <- do.call("rbind", caret_metrics_df) %>%
+    dplyr::left_join(data_names_train_df, by = c("analysis")) %>%
+    dplyr::left_join(model_names_df, by = c("label")) %>%
+    dplyr::filter(scores %in% performance_evaluation$metric[performance_evaluation$choose_threshold == "yes"]) %>%
+    dplyr::mutate(scores = forcats::as_factor(scores))
+
+} else {
+  caret_metrics_all_df <- do.call("rbind", caret_metrics_df) %>%
+    dplyr::left_join(data_names_train_df, by = c("analysis")) %>%
+    dplyr::left_join(model_names_df, by = c("label")) %>%
+    dplyr::filter(scores %in% performance_evaluation$metric[performance_evaluation$choose == "yes"]) %>%
+    dplyr::mutate(scores = forcats::as_factor(scores))
+  
+}
 
